@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: aparichit-signaling
+    runtime: node
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    disk:
+      name: aparichit-moderation
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_VERSION
+        value: 20
+      - key: DATA_DIR
+        value: /var/data
+      - key: ALLOWED_ORIGINS
+        sync: false
+      - key: ADMIN_SECRET
+        generateValue: true
